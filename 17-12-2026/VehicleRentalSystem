@@ -1,0 +1,85 @@
+import java.util.Objects;
+
+public class VehicleRentalSystem {
+
+    static class Vehicle {
+        private static int totalRegisteredVehicles = 0;
+
+        private final String registrationNumber;
+        private final String vehicleType;
+
+        public Vehicle(String registrationNumber, String vehicleType) {
+            if (registrationNumber == null || registrationNumber.isBlank()) {
+                throw new IllegalArgumentException("Registration number cannot be null or blank.");
+            }
+            if (vehicleType == null || vehicleType.isBlank()) {
+                throw new IllegalArgumentException("Vehicle type cannot be null or blank.");
+            }
+            this.registrationNumber = registrationNumber.trim();
+            this.vehicleType = vehicleType.trim();
+            totalRegisteredVehicles++;
+        }
+
+        public String getRegistrationNumber() {
+            return registrationNumber;
+        }
+
+        public String getVehicleType() {
+            return vehicleType;
+        }
+
+        public static int getTotalRegisteredVehicles() {
+            return totalRegisteredVehicles;
+        }
+
+        public static void displayTotalRegisteredVehicles() {
+            System.out.println("Total Vehicles Registered in Rental System: " + totalRegisteredVehicles);
+        }
+
+        // Compares two Vehicle objects by category without requiring a third instance
+        public static boolean isSameCategory(Vehicle first, Vehicle second) {
+            if (first == null || second == null) {
+                return false;
+            }
+            return first.vehicleType.equalsIgnoreCase(second.vehicleType);
+        }
+
+        public void displayDetails() {
+            System.out.printf("Reg No: %-12s | Category/Type: %s%n", registrationNumber, vehicleType);
+        }
+    }
+
+    public static void main(String[] args) {
+        Vehicle v1 = new Vehicle("TN-37-AB-1021", "Sedan");
+        Vehicle v2 = new Vehicle("TN-37-CD-4480", "SUV");
+        Vehicle v3 = new Vehicle("TN-37-EF-7712", "Sedan");
+        Vehicle v4 = new Vehicle("TN-37-GH-9034", "Hatchback");
+        Vehicle v5 = new Vehicle("TN-37-IJ-2219", "SUV");
+
+        System.out.println("--- Registered Vehicles ---");
+        v1.displayDetails();
+        v2.displayDetails();
+        v3.displayDetails();
+        v4.displayDetails();
+        v5.displayDetails();
+
+        System.out.println();
+        Vehicle.displayTotalRegisteredVehicles();
+
+        System.out.println("\n--- Vehicle Category Comparisons ---");
+        System.out.printf("Are %s (%s) and %s (%s) in the same category? %b%n",
+                v1.getRegistrationNumber(), v1.getVehicleType(),
+                v3.getRegistrationNumber(), v3.getVehicleType(),
+                Vehicle.isSameCategory(v1, v3));
+
+        System.out.printf("Are %s (%s) and %s (%s) in the same category? %b%n",
+                v1.getRegistrationNumber(), v1.getVehicleType(),
+                v2.getRegistrationNumber(), v2.getVehicleType(),
+                Vehicle.isSameCategory(v1, v2));
+
+        System.out.printf("Are %s (%s) and %s (%s) in the same category? %b%n",
+                v2.getRegistrationNumber(), v2.getVehicleType(),
+                v5.getRegistrationNumber(), v5.getVehicleType(),
+                Vehicle.isSameCategory(v2, v5));
+    }
+}
